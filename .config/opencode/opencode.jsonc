@@ -1,22 +1,3 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "plugin": [
-    "file:///Users/muriloromeo/dotfiles/.config/opencode/opencode-profile/dist/index.js",
-    "oh-my-openagent@latest",
-    "opencode-agent-memory@latest",
-    "opencode-claude-auth@latest",
-  ],
-  "agent": {
-    "plan": {
-      "disable": true,
-    },
-    "build": {
-      "disable": true,
-    },
-  },
-  "lsp": {
-    "ruby-lsp": {
-      "command": ["/Users/muriloromeo/.asdf/shims/ruby-lsp"],
-    },
-  },
+  "$schema": "https://opencode.ai/config.json"
 }
