@@ -11,6 +11,16 @@ vim.keymap.set("n", "<leader>gr", function()
   os.execute(cmd)
 end, { desc = "Run Go in tmux split" })
 
+-- New empty buffer with a filetype from a picker (Esc gives a plain buffer)
+vim.keymap.set("n", "<leader>fn", function()
+  vim.ui.select(vim.fn.getcompletion("", "filetype"), { prompt = "Filetype" }, function(ft)
+    vim.cmd("enew")
+    if ft then
+      vim.bo.filetype = ft
+    end
+  end)
+end, { desc = "New File (pick filetype)" })
+
 -- Deletion doesn't go to clipboard
 -- vim.keymap.set({ "n", "x" }, "d", '"_d')
 -- vim.keymap.set({ "n", "x" }, "x", '"_x')

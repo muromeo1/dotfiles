@@ -22,6 +22,22 @@ return {
             toggle_key,
             function(self)
               self:hide()
+              if vim.api.nvim_get_current_win() ~= self.win then
+                return
+              end
+              local fallback
+              for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                if vim.api.nvim_win_get_config(win).relative == "" then
+                  if vim.bo[vim.api.nvim_win_get_buf(win)].buftype == "" then
+                    vim.api.nvim_set_current_win(win)
+                    return
+                  end
+                  fallback = fallback or win
+                end
+              end
+              if fallback then
+                vim.api.nvim_set_current_win(fallback)
+              end
             end,
             mode = "t",
             desc = "Hide",
