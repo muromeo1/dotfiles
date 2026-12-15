@@ -42,6 +42,15 @@ return {
             mode = "t",
             desc = "Hide",
           },
+          nav_j = {
+            "<C-j>",
+            function(self)
+              vim.api.nvim_chan_send(vim.bo[self.buf].channel, "\27[<65;1;1M")
+            end,
+            mode = "t",
+            expr = false,
+            desc = "Scroll down",
+          },
         },
       },
     },
