@@ -1,5 +1,13 @@
 local toggle_key = "<C-,>"
 
+local function tmux_pane(flag)
+  return function()
+    if vim.env.TMUX then
+      vim.system({ "tmux", "select-pane", flag })
+    end
+  end
+end
+
 return {
   "coder/claudecode.nvim",
   dependencies = { "folke/snacks.nvim" },
@@ -78,6 +86,10 @@ return {
             expr = false,
             desc = "Scroll down",
           },
+          pane_left = { "<C-h>", tmux_pane("-L"), mode = { "n", "t" }, desc = "Pane left" },
+          pane_down = { "<C-j>", tmux_pane("-D"), mode = "n", desc = "Pane down" },
+          pane_up = { "<C-k>", tmux_pane("-U"), mode = { "n", "t" }, desc = "Pane up" },
+          pane_right = { "<C-l>", tmux_pane("-R"), mode = { "n", "t" }, desc = "Pane right" },
         },
       },
     },
