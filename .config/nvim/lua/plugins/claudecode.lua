@@ -3,6 +3,29 @@ local toggle_key = "<C-,>"
 return {
   "coder/claudecode.nvim",
   dependencies = { "folke/snacks.nvim" },
+  init = function()
+    local group = vim.api.nvim_create_augroup("claudecode_mouse", { clear = true })
+    local saved_mouse
+    vim.api.nvim_create_autocmd("TermEnter", {
+      group = group,
+      callback = function(ev)
+        if vim.bo[ev.buf].filetype ~= "claudecode" then
+          return
+        end
+        saved_mouse = saved_mouse or vim.o.mouse
+        vim.o.mouse = "a"
+      end,
+    })
+    vim.api.nvim_create_autocmd("TermLeave", {
+      group = group,
+      callback = function()
+        if saved_mouse then
+          vim.o.mouse = saved_mouse
+          saved_mouse = nil
+        end
+      end,
+    })
+  end,
   config = true,
   keys = {
     { toggle_key, "<cmd>ClaudeCodeFocus<cr>", desc = "Claude Code", mode = { "n", "x" } },
@@ -11,6 +34,10 @@ return {
   },
   opts = {
     focus_after_send = true,
+    env = {
+      TMUX = "",
+      TMUX_PANE = "",
+    },
     terminal = {
       snacks_win_opts = {
         position = "float",
